@@ -10,7 +10,6 @@ import { disconnectPrisma } from './database/prisma.js';
 import { RoomManager } from './rooms/roomManager.js';
 import { createApiRouter } from './routes/api.js';
 import { attachSocketHandlers, createRoomEventCallbacks } from './sockets/socketHandler.js';
-import { createBlackjackSystem } from './blackjack/blackjackServer.js';
 
 export interface PokerServerOptions {
   corsOrigin?: string | string[] | ((origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => void);
@@ -97,10 +96,7 @@ export function createPokerServer(options?: PokerServerOptions) {
   app.use('/api', createApiRouter(roomManager, persistence.enabled));
   attachSocketHandlers(io, roomManager);
 
-  const blackjack = createBlackjackSystem(io);
-  app.use('/api/blackjack', blackjack.router);
-
-  return { app, httpServer, io, roomManager, persistence, blackjackManager: blackjack.manager };
+  return { app, httpServer, io, roomManager, persistence };
 }
 
 const isDirectRun =

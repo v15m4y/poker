@@ -18,17 +18,9 @@ export default function LandingPage() {
             Private Poker Club
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/blackjack"
-            className="rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-gold transition-colors hover:bg-gold/20"
-          >
-            Blackjack
-          </Link>
-          <span className="hidden sm:inline-block rounded-full border border-white/10 bg-surface px-3 py-1 text-[11px] text-muted">
-            Virtual Chips Only
-          </span>
-        </div>
+        <span className="rounded-full border border-white/10 bg-surface px-3 py-1 text-[11px] text-muted">
+          Virtual Chips Only
+        </span>
       </header>
 
       <main className="mx-auto flex flex-1 w-full max-w-5xl flex-col items-center justify-center px-6 py-12 text-center">
@@ -49,22 +41,16 @@ export default function LandingPage() {
         <div className="mt-9 flex w-full max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
           <Link
             href="/create"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-bg transition-colors hover:bg-gold/90"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-semibold text-bg transition-colors hover:bg-gold/90"
           >
-            Create Poker Room
+            Create Room
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/join"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-surface px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-elevated"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-surface px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-elevated"
           >
-            Join Poker Room
-          </Link>
-          <Link
-            href="/blackjack"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-7 py-3.5 text-sm font-semibold text-gold transition-colors hover:bg-gold/20"
-          >
-            Play Blackjack
+            Join Room
           </Link>
         </div>
 
