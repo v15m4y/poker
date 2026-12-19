@@ -1,0 +1,27 @@
+# Render Blueprint for the persistent Socket.IO game server + PostgreSQL database
+# Note: Vercel hosts the Next.js frontend; Render hosts this persistent WebSocket backend.
+services:
+  - type: web
+    name: private-poker-club-backend
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build:shared && npm run db:generate --workspace=backend && npm run build:backend
+    startCommand: npm run start --workspace=backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "true"
+      # Replace with your exact Vercel production URL (no trailing slash needed)
+      - key: CORS_ORIGIN
+        sync: false
+      # Optional: link a Render Postgres DB, Neon, or Supabase URL.
+      # If you don't attach a DB yet, set ALLOW_IN_MEMORY_PROD=true for testing.
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOW_IN_MEMORY_PROD
+        value: "true"

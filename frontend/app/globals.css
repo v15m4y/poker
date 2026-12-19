@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #101312;
+  color: #f5f5f0;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input[type='range'] {
+  touch-action: manipulation;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.felt-surface {
+  background: radial-gradient(
+      ellipse at 50% 42%,
+      rgba(29, 92, 66, 0.95) 0%,
+      rgba(23, 75, 54, 0.98) 52%,
+      rgba(14, 48, 34, 1) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px rgba(197, 165, 90, 0.16),
+    inset 0 12px 48px rgba(0, 0, 0, 0.45),
+    0 24px 72px rgba(0, 0, 0, 0.65);
+}
+
+.felt-rail {
+  background: linear-gradient(180deg, #252b27 0%, #151917 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Custom minimal range slider for raises */
+input[type='range'].poker-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #252d29;
+  height: 4px;
+  border-radius: 999px;
+}
+
+input[type='range'].poker-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c5a55a;
+  border: 2px solid #101312;
+  cursor: pointer;
+}
+
+input[type='range'].poker-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c5a55a;
+  border: 2px solid #101312;
+  cursor: pointer;
+}

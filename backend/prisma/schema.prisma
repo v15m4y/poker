@@ -1,0 +1,208 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoomStatus {
+  LOBBY
+  PLAYING
+  PAUSED
+  CLOSED
+}
+
+enum Street {
+  PREFLOP
+  FLOP
+  TURN
+  RIVER
+  SHOWDOWN
+}
+
+enum LedgerEntryType {
+  BUY_IN
+  REBUY
+  BLIND_SMALL
+  BLIND_BIG
+  BET
+  CALL
+  RAISE
+  ALL_IN
+  POT_WIN
+  REFUND
+  LEAVE_CASHOUT
+}
+
+model Room {
+  id           String       @id @default(cuid())
+  code         String       @unique @db.VarChar(6)
+  status       RoomStatus   @default(LOBBY)
+  hostPlayerId String?
+  handCount    Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  closedAt     DateTime?
+
+  settings     RoomSettings?
+  players      Player[]
+  seats        Seat[]
+  hands        PokerHand[]
+  transactions ChipTransaction[]
+  summaries    SessionSummary[]
+
+  @@index([code])
+  @@index([status])
+}
+
+model RoomSettings {
+  id               String  @id @default(cuid())
+  roomId           String  @unique
+  room             Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  startingChips    Int     @default(10000)
+  smallBlind       Int     @default(50)
+  bigBlind         Int     @default(100)
+  minBuyIn         Int     @default(2000)
+  maxBuyIn         Int     @default(20000)
+  turnTimerSeconds Int     @default(30)
+  maxPlayers       Int     @default(9)
+  rebuyEnabled     Boolean @default(true)
+  maxRebuys        Int     @default(5)
+}
+
+model Player {
+  id            String   @id @default(cuid())
+  roomId        String
+  room          Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  username      String   @db.VarChar(20)
+  isHost        Boolean  @default(false)
+  chips         Int      @default(0)
+  totalBuyIn    Int      @default(0)
+  rebuyCount    Int      @default(0)
+  isReady       Boolean  @default(false)
+  isConnected   Boolean  @default(true)
+  isSittingOut  Boolean  @default(false)
+  handsPlayed   Int      @default(0)
+  handsWon      Int      @default(0)
+  biggestPotWon Int      @default(0)
+  joinedAt      DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+
+  session      PlayerSession?
+  seat         Seat?
+  actions      HandAction[]
+  transactions ChipTransaction[]
+  summary      SessionSummary?
+
+  @@unique([roomId, username])
+  @@index([roomId])
+}
+
+model PlayerSession {
+  id           String   @id @default(cuid())
+  playerId     String   @unique
+  player       Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  /// SHA-256 hash of the session token; raw token is never persisted
+  tokenHash    String   @unique @db.VarChar(64)
+  createdAt    DateTime @default(now())
+  lastActiveAt DateTime @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+
+  @@index([tokenHash])
+}
+
+model Seat {
+  id        String  @id @default(cuid())
+  roomId    String
+  room      Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  seatIndex Int
+  playerId  String? @unique
+  player    Player? @relation(fields: [playerId], references: [id], onDelete: SetNull)
+
+  @@unique([roomId, seatIndex])
+  @@index([roomId])
+}
+
+model PokerHand {
+  id                 String    @id @default(cuid())
+  roomId             String
+  room               Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  handNumber         Int
+  dealerSeatIndex    Int
+  smallBlindSeatIndex Int
+  bigBlindSeatIndex  Int
+  street             Street    @default(PREFLOP)
+  communityCardsJson Json      @default("[]")
+  totalPot           Int       @default(0)
+  /// Only stores showdown-revealed results, never folded/unrevealed hole cards
+  resultJson         Json?
+  totalChipsBefore   Int       @default(0)
+  totalChipsAfter    Int       @default(0)
+  reconciled         Boolean   @default(false)
+  startedAt          DateTime  @default(now())
+  completedAt        DateTime?
+
+  actions      HandAction[]
+  transactions ChipTransaction[]
+
+  @@unique([roomId, handNumber])
+  @@index([roomId])
+}
+
+model HandAction {
+  id         String    @id @default(cuid())
+  handId     String
+  hand       PokerHand @relation(fields: [handId], references: [id], onDelete: Cascade)
+  playerId   String
+  player     Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  actionId   String    @unique
+  street     Street
+  actionType String    @db.VarChar(16)
+  amount     Int       @default(0)
+  sequence   Int
+  createdAt  DateTime  @default(now())
+
+  @@index([handId])
+  @@index([playerId])
+}
+
+model ChipTransaction {
+  id            String          @id @default(cuid())
+  roomId        String
+  room          Room            @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  handId        String?
+  hand          PokerHand?      @relation(fields: [handId], references: [id], onDelete: SetNull)
+  playerId      String
+  player        Player          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  type          LedgerEntryType
+  amount        Int
+  balanceBefore Int
+  balanceAfter  Int
+  idempotencyKey String?        @unique
+  description   String          @db.VarChar(200)
+  createdAt     DateTime        @default(now())
+
+  @@index([roomId])
+  @@index([playerId])
+  @@index([handId])
+}
+
+model SessionSummary {
+  id            String   @id @default(cuid())
+  roomId        String
+  room          Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  playerId      String   @unique
+  player        Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  handsPlayed   Int      @default(0)
+  handsWon      Int      @default(0)
+  totalBuyIn    Int      @default(0)
+  finalChips    Int      @default(0)
+  netProfit     Int      @default(0)
+  biggestPotWon Int      @default(0)
+  updatedAt     DateTime @updatedAt
+
+  @@index([roomId])
+}
