@@ -6,7 +6,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: npm install && npm run build:shared && npm run db:generate --workspace=backend && npm run build:backend
+    buildCommand: npm install --include=dev && npm run build:shared && npm run db:generate --workspace=backend && npm run build:backend
     startCommand: npm run start --workspace=backend
     healthCheckPath: /api/health
     envVars:
