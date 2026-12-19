@@ -38,17 +38,19 @@ export function PlayingCard({
         SIZE_CLASSES[size],
         'relative select-none shrink-0 font-semibold transition-shadow',
         showBack
-          ? 'bg-[#1D2722] border border-gold/25 shadow-md overflow-hidden'
-          : 'bg-card border shadow-lg',
-        !showBack && (highlighted ? 'border-gold ring-2 ring-gold/60' : 'border-black/15'),
+          ? 'bg-[#0E241B] border border-gold/45 shadow-lg overflow-hidden'
+          : 'bg-card border shadow-[0_6px_18px_rgba(0,0,0,0.4)]',
+        !showBack && (highlighted ? 'border-gold ring-2 ring-gold/70 shadow-gold' : 'border-black/15'),
       ].join(' ')}
     >
       {showBack ? (
-        <div className="absolute inset-1 rounded-[4px] border border-gold/20 bg-[repeating-linear-gradient(45deg,rgba(197,165,90,0.08)_0,rgba(197,165,90,0.08)_2px,transparent_2px,transparent_6px)]" />
+        <div className="card-back-pattern absolute inset-1 rounded-[4px] border border-gold/35 flex items-center justify-center">
+          <span className="text-[10px] text-gold/60">♠</span>
+        </div>
       ) : (
         <div
           className={`flex h-full w-full flex-col justify-between p-1 leading-none ${
-            isRed ? 'text-[#B83232]' : 'text-[#181B19]'
+            isRed ? 'text-[#C81E32]' : 'text-[#111816]'
           }`}
         >
           <div className="flex flex-col items-start">

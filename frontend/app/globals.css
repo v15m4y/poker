@@ -7,8 +7,13 @@
 }
 
 body {
-  background-color: #101312;
-  color: #f5f5f0;
+  background-color: #09110e;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -12%, rgba(16, 145, 96, 0.28), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(240, 185, 77, 0.11), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 10% 95%, rgba(12, 95, 64, 0.18), transparent 60%);
+  background-attachment: fixed;
+  color: #f6f7f2;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -28,32 +33,70 @@ input[type='range'] {
   padding-top: max(0.5rem, env(safe-area-inset-top));
 }
 
+/* Vibrant emerald casino felt with warm gold pinstripe */
 .felt-surface {
   background: radial-gradient(
-      ellipse at 50% 42%,
-      rgba(29, 92, 66, 0.95) 0%,
-      rgba(23, 75, 54, 0.98) 52%,
-      rgba(14, 48, 34, 1) 100%
+      ellipse at 50% 38%,
+      rgba(22, 138, 92, 0.96) 0%,
+      rgba(14, 107, 71, 0.98) 46%,
+      rgba(7, 59, 39, 1) 100%
     );
   box-shadow:
-    inset 0 0 0 1px rgba(197, 165, 90, 0.16),
-    inset 0 12px 48px rgba(0, 0, 0, 0.45),
-    0 24px 72px rgba(0, 0, 0, 0.65);
+    inset 0 0 0 1px rgba(240, 185, 77, 0.3),
+    inset 0 0 0 6px rgba(0, 0, 0, 0.12),
+    inset 0 18px 56px rgba(0, 0, 0, 0.38),
+    0 28px 80px rgba(0, 0, 0, 0.65);
 }
 
+/* Polished walnut-obsidian outer rail */
 .felt-rail {
-  background: linear-gradient(180deg, #252b27 0%, #151917 100%);
+  background: linear-gradient(180deg, #2E241C 0%, #191410 55%, #110E0B 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 20px 60px rgba(0, 0, 0, 0.7);
+    0 1px 0 rgba(240, 185, 77, 0.22) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.7) inset,
+    0 28px 70px rgba(0, 0, 0, 0.75);
 }
 
-/* Custom minimal range slider for raises */
+/* Primary champagne-gold button glow */
+.btn-gold {
+  background: linear-gradient(180deg, #f5c96b 0%, #df9d2c 100%);
+  color: #0b120f;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 8px 24px -6px rgba(240, 185, 77, 0.42);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(180deg, #f9d483 0%, #e7a93a 100%);
+}
+
+/* Rich playing card back */
+.card-back-pattern {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(240, 185, 77, 0.18), transparent 65%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(240, 185, 77, 0.13) 0,
+      rgba(240, 185, 77, 0.13) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(16, 185, 129, 0.14) 0,
+      rgba(16, 185, 129, 0.14) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    linear-gradient(135deg, #132c22 0%, #0a1b14 100%);
+}
+
+/* Custom vibrant range slider for raises */
 input[type='range'].poker-slider {
   -webkit-appearance: none;
   appearance: none;
-  background: #252d29;
-  height: 4px;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.35), rgba(240, 185, 77, 0.45));
+  height: 6px;
   border-radius: 999px;
 }
 
@@ -63,8 +106,9 @@ input[type='range'].poker-slider::-webkit-slider-thumb {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: #c5a55a;
-  border: 2px solid #101312;
+  background: linear-gradient(180deg, #f8d27d 0%, #d99626 100%);
+  border: 2px solid #09110e;
+  box-shadow: 0 2px 10px rgba(240, 185, 77, 0.5);
   cursor: pointer;
 }
 
@@ -72,7 +116,8 @@ input[type='range'].poker-slider::-moz-range-thumb {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: #c5a55a;
-  border: 2px solid #101312;
+  background: linear-gradient(180deg, #f8d27d 0%, #d99626 100%);
+  border: 2px solid #09110e;
+  box-shadow: 0 2px 10px rgba(240, 185, 77, 0.5);
   cursor: pointer;
 }

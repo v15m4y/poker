@@ -166,7 +166,7 @@ export default function BlackjackTablePage({ params }: { params: Promise<{ code:
   const bettorsCount = room.players.filter((p) => p.hasBet).length;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg text-ink">
+    <div className="flex min-h-dvh flex-col text-ink">
       {toast && (
         <div className="fixed top-14 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-amber-400/30 bg-surface px-4 py-2 text-xs text-amber-200 shadow-2xl">
           {toast}

@@ -105,7 +105,7 @@ export function ActionDock({
           type="button"
           disabled={disabled || !legalActions.canFold}
           onClick={() => onAction('FOLD')}
-          className="min-h-[48px] sm:min-h-0 rounded-xl border border-white/10 bg-[#2A1D1D] px-5 py-2.5 text-sm font-semibold text-[#E8B4B4] transition-colors active:bg-[#3A2424] hover:bg-[#3A2424] disabled:opacity-40"
+          className="min-h-[48px] sm:min-h-0 rounded-xl border border-red-500/35 bg-gradient-to-b from-[#4B1D24] to-[#341217] px-5 py-2.5 text-sm font-semibold text-[#FECACA] transition-all active:scale-[0.98] hover:border-red-400/60 disabled:opacity-40"
         >
           Fold
         </button>
@@ -115,7 +115,7 @@ export function ActionDock({
             type="button"
             disabled={disabled}
             onClick={() => onAction('CHECK')}
-            className="min-h-[48px] sm:min-h-0 rounded-xl border border-white/15 bg-surface-elevated px-5 py-2.5 text-sm font-semibold text-ink transition-colors active:bg-white/15 hover:bg-white/10 disabled:opacity-40"
+            className="min-h-[48px] sm:min-h-0 rounded-xl border border-emerald-400/30 bg-gradient-to-b from-[#1E3B30] to-[#142921] px-5 py-2.5 text-sm font-semibold text-ink transition-all active:scale-[0.98] hover:border-emerald-400/60 disabled:opacity-40"
           >
             Check
           </button>
@@ -124,7 +124,7 @@ export function ActionDock({
             type="button"
             disabled={disabled || !legalActions.canCall}
             onClick={() => onAction('CALL')}
-            className="min-h-[48px] sm:min-h-0 rounded-xl border border-white/15 bg-surface-elevated px-5 py-2.5 text-sm font-semibold text-ink transition-colors active:bg-white/15 hover:bg-white/10 disabled:opacity-40"
+            className="min-h-[48px] sm:min-h-0 rounded-xl border border-emerald-400/35 bg-gradient-to-b from-[#1F4234] to-[#152E24] px-5 py-2.5 text-sm font-semibold text-ink transition-all active:scale-[0.98] hover:border-emerald-400/60 disabled:opacity-40"
           >
             Call <span className="font-mono text-gold">{formatChips(legalActions.callAmount)}</span>
           </button>
@@ -135,7 +135,7 @@ export function ActionDock({
             type="button"
             disabled={disabled}
             onClick={handleBetRaise}
-            className="min-h-[48px] sm:min-h-0 rounded-xl bg-gold px-5 py-2.5 text-sm font-semibold text-bg transition-colors active:bg-gold/80 hover:bg-gold/90 disabled:opacity-40"
+            className="btn-gold min-h-[48px] sm:min-h-0 rounded-xl px-5 py-2.5 text-sm font-bold transition-all active:scale-[0.98] disabled:opacity-40"
           >
             {legalActions.canBet ? 'Bet' : 'Raise'}{' '}
             <span className="font-mono">{formatChips(clampBet(betAmount))}</span>
@@ -147,7 +147,7 @@ export function ActionDock({
             type="button"
             disabled={disabled}
             onClick={() => onAction('ALL_IN')}
-            className="min-h-[48px] sm:min-h-0 rounded-xl border border-gold/50 bg-gold/15 px-5 py-2.5 text-sm font-semibold text-gold transition-colors active:bg-gold/30 hover:bg-gold/25 disabled:opacity-40"
+            className="min-h-[48px] sm:min-h-0 rounded-xl border border-gold/60 bg-gradient-to-b from-gold/25 to-gold/10 px-5 py-2.5 text-sm font-bold text-gold transition-all active:scale-[0.98] hover:from-gold/35 disabled:opacity-40"
           >
             All-In <span className="font-mono">{formatChips(legalActions.allInAmount)}</span>
           </button>

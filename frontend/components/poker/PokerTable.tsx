@@ -120,7 +120,7 @@ export function PokerTable({
   })).filter((s) => s.occupant?.id !== myPlayerId && (s.occupant !== null || canClaimSeat));
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg text-ink">
+    <div className="flex min-h-dvh flex-col text-ink">
       {/* Top utility bar */}
       <header className="safe-pt sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-surface/95 px-3 py-2 backdrop-blur-md sm:px-5 sm:py-2.5">
         <div className="flex items-center gap-3">
